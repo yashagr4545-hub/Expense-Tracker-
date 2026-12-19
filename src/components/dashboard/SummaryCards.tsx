@@ -14,9 +14,9 @@ export function SummaryCards({ summary, overallBalance }: SummaryCardsProps) {
   return (
     <section
       aria-label="Financial summary cards"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+      className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3"
     >
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 sm:text-sm">
             Total Income
@@ -33,7 +33,7 @@ export function SummaryCards({ summary, overallBalance }: SummaryCardsProps) {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 sm:text-sm">
             Total Expenses
@@ -50,7 +50,7 @@ export function SummaryCards({ summary, overallBalance }: SummaryCardsProps) {
         </p>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-500 sm:text-sm">
             Monthly Balance

@@ -51,7 +51,7 @@ export function Header({
             type="button"
             onClick={() => onChangeView('dashboard')}
             aria-current={activeView === 'dashboard' ? 'page' : undefined}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition lg:flex-initial ${
+            className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition lg:min-h-0 lg:flex-initial ${
               activeView === 'dashboard'
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -64,7 +64,7 @@ export function Header({
             type="button"
             onClick={() => onChangeView('transactions')}
             aria-current={activeView === 'transactions' ? 'page' : undefined}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition lg:flex-initial ${
+            className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition lg:min-h-0 lg:flex-initial ${
               activeView === 'transactions'
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'

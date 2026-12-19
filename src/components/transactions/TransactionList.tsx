@@ -121,7 +121,7 @@ export function TransactionList({
       </div>
 
       {/* Desktop table */}
-      <div className="hidden overflow-x-auto md:block">
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-[#eee9df] bg-[#fbfaf6] text-xs font-semibold text-slate-600">
@@ -225,7 +225,7 @@ export function TransactionList({
       </div>
 
       {/* Mobile card layout */}
-      <ul className="divide-y divide-[#f0ece4] md:hidden">
+      <ul className="divide-y divide-[#f0ece4] lg:hidden">
         {transactions.map((txn) => {
           const category = categoryById.get(txn.categoryId)
           const categoryName = category?.name ?? 'Uncategorized'
@@ -296,7 +296,7 @@ export function TransactionList({
                     type="button"
                     onClick={() => onEdit(txn)}
                     aria-label={`Edit ${categoryName} transaction`}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="min-h-11 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Edit
                   </button>
@@ -304,7 +304,7 @@ export function TransactionList({
                     type="button"
                     onClick={() => onDelete(txn)}
                     aria-label={`Delete ${categoryName} transaction`}
-                    className="rounded-lg border border-rose-200 px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                    className="min-h-11 rounded-lg border border-rose-200 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50"
                   >
                     Delete
                   </button>

@@ -60,7 +60,7 @@ export function TransactionFilters({
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-        <div className="sm:col-span-2 lg:col-span-2">
+        <div className="min-w-0 sm:col-span-2 lg:col-span-2">
           <label htmlFor="filter-search" className="sr-only">
             Search transactions
           </label>
@@ -74,7 +74,7 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, search: event.target.value })
               }
-              className="w-full rounded-lg border border-slate-200 py-2 pr-8 pl-9 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 py-2 pr-8 pl-9 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
             />
             {filters.search ? (
               <button
@@ -103,7 +103,7 @@ export function TransactionFilters({
             onChange={(event) =>
               handleTypeChange(event.target.value as TransactionType | 'all')
             }
-            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Types</option>
             <option value="expense">Expenses</option>
@@ -125,7 +125,7 @@ export function TransactionFilters({
             onChange={(event) =>
               onChange({ ...filters, categoryId: event.target.value })
             }
-            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Categories</option>
             {visibleCategories.map((cat) => (
@@ -150,7 +150,7 @@ export function TransactionFilters({
             onChange={(event) =>
               onChange({ ...filters, tag: event.target.value })
             }
-            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Tags</option>
             {availableTags.map((tag) => (
@@ -161,7 +161,7 @@ export function TransactionFilters({
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:col-span-2 lg:col-span-1">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:col-span-2 lg:col-span-1">
           <div>
             <label
               htmlFor="filter-date-from"
@@ -178,7 +178,7 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, dateFrom: event.target.value })
               }
-              className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 px-1.5 py-2 text-[11px] text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
             />
           </div>
           <div>
@@ -197,7 +197,7 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, dateTo: event.target.value })
               }
-              className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 px-1.5 py-2 text-[11px] text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
             />
           </div>
         </div>

@@ -91,7 +91,7 @@ export function MonthlyComparisonChart({
           <button
             type="button"
             onClick={onOpenAddTransaction}
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#ded6c6] bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-[#f7f4ec] focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#ded6c6] bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-[#f7f4ec] focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4 text-emerald-700" />
             Add a transaction

@@ -90,7 +90,7 @@ export function MonthlyBudgetCard({
             </div>
           ) : null}
 
-          <div className="mt-6 grid max-w-2xl grid-cols-2 gap-3">
+          <div className="mt-6 grid max-w-2xl grid-cols-1 gap-3 min-[420px]:grid-cols-2">
             <div className="rounded-2xl border border-[#e8e1d3] bg-white/75 px-4 py-3 sm:px-5 sm:py-4">
               <p className="text-xs font-medium text-stone-500">Monthly budget</p>
               <p className="mt-1 break-words text-base font-semibold tabular-nums text-stone-900 sm:text-lg">

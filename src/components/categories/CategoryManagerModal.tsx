@@ -84,14 +84,14 @@ export function CategoryManagerModal({
             return (
               <li
                 key={cat.id}
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5"
+                className="flex min-w-0 items-center justify-between gap-3 px-3.5 py-2.5"
               >
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className="h-3 w-3 rounded-full"
                     style={{ backgroundColor: cat.color }}
                   />
-                  <span className="text-sm font-medium text-slate-800">
+                  <span className="break-words text-sm font-medium text-slate-800">
                     {cat.name}
                   </span>
                 </div>
@@ -106,7 +106,7 @@ export function CategoryManagerModal({
                     type="button"
                     onClick={() => handleDelete(cat.id)}
                     aria-label={`Delete category ${cat.name}`}
-                    className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                    className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 lg:min-h-0 lg:min-w-0"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -154,7 +154,7 @@ export function CategoryManagerModal({
                 setName(event.target.value)
                 setFormError(null)
               }}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
             />
           </div>
 
@@ -171,7 +171,7 @@ export function CategoryManagerModal({
               onChange={(event) =>
                 setType(event.target.value as TransactionType)
               }
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
             >
               <option value="expense">Expense</option>
               <option value="income">Income</option>
@@ -180,7 +180,7 @@ export function CategoryManagerModal({
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 text-xs font-medium text-slate-600">
               Color:
             </span>
@@ -191,7 +191,7 @@ export function CategoryManagerModal({
                 onClick={() => setColor(swatch)}
                 aria-label={`Select color ${swatch}`}
                 aria-pressed={color === swatch}
-                className={`h-6 w-6 rounded-full transition ${
+                className={`h-8 w-8 rounded-full transition lg:h-6 lg:w-6 ${
                   color === swatch
                     ? 'ring-2 ring-slate-900 ring-offset-2'
                     : 'hover:scale-110'
@@ -203,7 +203,7 @@ export function CategoryManagerModal({
 
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 lg:min-h-0"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Category</span>

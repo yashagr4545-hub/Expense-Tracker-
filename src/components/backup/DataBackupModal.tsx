@@ -188,7 +188,7 @@ export function DataBackupModal({ isOpen, onClose }: DataBackupModalProps) {
           <button
             type="button"
             onClick={handleExport}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 lg:min-h-0"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Download JSON Backup</span>
@@ -207,7 +207,7 @@ export function DataBackupModal({ isOpen, onClose }: DataBackupModalProps) {
           <div className="mt-3">
             <label
               htmlFor="backup-file-input"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 lg:min-h-0"
             >
               <Upload className="h-3.5 w-3.5 text-slate-500" />
               <span>Choose Backup File (.json)</span>
@@ -230,8 +230,8 @@ export function DataBackupModal({ isOpen, onClose }: DataBackupModalProps) {
             >
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <div className="text-xs text-amber-900">
-                  <p className="font-semibold">
+                <div className="min-w-0 text-xs text-amber-900">
+                  <p className="break-all font-semibold">
                     Confirm Restore: {pendingImport.fileName}
                   </p>
                   <p className="mt-1 leading-relaxed">
@@ -254,14 +254,14 @@ export function DataBackupModal({ isOpen, onClose }: DataBackupModalProps) {
                 <button
                   type="button"
                   onClick={handleCancelImport}
-                  className="rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="min-h-11 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:min-h-0"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmImport}
-                  className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
+                  className="min-h-11 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 sm:min-h-0"
                 >
                   Replace Existing Data
                 </button>

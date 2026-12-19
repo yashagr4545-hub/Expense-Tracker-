@@ -202,7 +202,7 @@ export function DashboardView({
                 key={category.id}
                 type="button"
                 onClick={() => onOpenAddExpense(category.id)}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: category.color }} />
                 {category.name}
