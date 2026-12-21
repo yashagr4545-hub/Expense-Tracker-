@@ -139,11 +139,22 @@ describe('JSON Backup & Restore', () => {
       fireEvent.change(fileInput, { target: { files: [goodFile] } })
       await waitFor(() => {
         expect(
-          within(dialog).getByRole('button', { name: /replace existing data/i }),
+          within(dialog).getByRole('button', { name: /continue to restore/i }),
         ).toBeInTheDocument()
       })
       fireEvent.click(
-        within(dialog).getByRole('button', { name: /replace existing data/i }),
+        within(dialog).getByRole('button', { name: /continue to restore/i }),
+      )
+      const restoreConfirmation = screen.getByRole('dialog', {
+        name: /replace existing data/i,
+      })
+      expect(
+        within(restoreConfirmation).getByText(/overwrite your current/i),
+      ).toBeInTheDocument()
+      fireEvent.click(
+        within(restoreConfirmation).getByRole('button', {
+          name: /replace existing data/i,
+        }),
       )
 
       expect(

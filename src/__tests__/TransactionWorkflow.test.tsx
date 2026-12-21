@@ -203,6 +203,28 @@ describe('Transaction Management UI, Filtering & Categories', () => {
       within(catDialog).getByRole('button', { name: /add category/i }),
     )
     expect(within(catDialog).getByText('Subscriptions')).toBeInTheDocument()
+
+    fireEvent.change(within(catDialog).getByLabelText(/category name/i), {
+      target: { value: 'Temporary' },
+    })
+    fireEvent.click(
+      within(catDialog).getByRole('button', { name: /add category/i }),
+    )
+    fireEvent.click(
+      within(catDialog).getByRole('button', {
+        name: /delete category temporary/i,
+      }),
+    )
+    const categoryConfirmation = screen.getByRole('dialog', {
+      name: /delete category/i,
+    })
+    fireEvent.click(
+      within(categoryConfirmation).getByRole('button', {
+        name: /delete category/i,
+      }),
+    )
+    expect(within(catDialog).queryByText('Temporary')).not.toBeInTheDocument()
+
     fireEvent.click(within(catDialog).getByRole('button', { name: /close/i }))
 
     // Add transaction under custom category

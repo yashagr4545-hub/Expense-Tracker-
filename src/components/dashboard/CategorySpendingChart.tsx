@@ -46,6 +46,16 @@ function CategoryTooltip({ active, payload }: DonutTooltipProps) {
   )
 }
 
+const DEFAULT_CATEGORY_CHART_COLORS: Record<string, string> = {
+  'cat-food': '#C8E66A',
+  'cat-travel': '#163D35',
+  'cat-bills': '#E58C70',
+  'cat-shopping': '#879A83',
+  'cat-health': '#A9BC68',
+  'cat-entertainment': '#58776A',
+  'cat-other-expense': '#657068',
+}
+
 export function CategorySpendingChart({
   breakdown,
   selectedMonth,
@@ -53,11 +63,15 @@ export function CategorySpendingChart({
   onOpenAddExpense,
 }: CategorySpendingChartProps) {
   const monthLabel = formatYearMonthLabel(selectedMonth, 'short')
+  const chartBreakdown = breakdown.map((item) => ({
+    ...item,
+    color: DEFAULT_CATEGORY_CHART_COLORS[item.categoryId] ?? item.color,
+  }))
 
   return (
     <section
       aria-label="Category spending breakdown"
-      className="min-w-0 rounded-3xl border border-[#e8e1d3] bg-[#fffefa] p-5 shadow-sm shadow-stone-900/5 sm:p-6"
+      className="min-w-0 rounded-card bg-white p-4 shadow-card sm:p-6"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
@@ -69,7 +83,7 @@ export function CategorySpendingChart({
           </p>
         </div>
         {totalExpenses > 0 ? (
-          <span className="rounded-full border border-rose-100 bg-rose-50 px-3 py-1.5 text-sm font-semibold tabular-nums text-rose-700">
+          <span className="rounded-full bg-rose-50 px-3 py-1.5 text-sm font-semibold tabular-nums text-rose-700">
             {formatINR(totalExpenses)}
           </span>
         ) : null}
@@ -89,7 +103,7 @@ export function CategorySpendingChart({
           <button
             type="button"
             onClick={onOpenAddExpense}
-            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-control bg-soft-coral px-4 py-2 text-sm font-semibold text-charcoal transition hover:bg-rose-300 focus:outline-none focus:ring-2 focus:ring-soft-coral focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Add an expense
@@ -97,26 +111,26 @@ export function CategorySpendingChart({
         </div>
       ) : (
         <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-2">
-          <div className="relative h-60 w-full min-w-0">
+          <div className="relative h-56 w-full min-w-0 sm:h-60">
             <ResponsiveContainer
               width="100%"
               height="100%"
-              initialDimension={{ width: 260, height: 240 }}
+              initialDimension={{ width: 280, height: 224 }}
             >
               <PieChart>
                 <Pie
-                  data={[...breakdown]}
+                  data={chartBreakdown}
                   dataKey="amount"
                   nameKey="name"
                   cx="50%"
                   cy="50%"
                   innerRadius={58}
-                  outerRadius={88}
+                  outerRadius="72%"
                   paddingAngle={2}
                   stroke="#ffffff"
                   strokeWidth={2}
                 >
-                  {breakdown.map((entry) => (
+                  {chartBreakdown.map((entry) => (
                     <Cell key={entry.categoryId} fill={entry.color} />
                   ))}
                 </Pie>
@@ -134,10 +148,10 @@ export function CategorySpendingChart({
           </div>
 
           <ul className="space-y-2">
-            {breakdown.map((item) => (
+            {chartBreakdown.map((item) => (
               <li
                 key={item.categoryId}
-                className="rounded-2xl border border-[#eee9df] bg-white/80 px-3 py-3 sm:px-4"
+                className="rounded-control bg-warm-ivory/80 px-3 py-3 sm:px-4"
               >
                 <div className="flex min-w-0 items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">

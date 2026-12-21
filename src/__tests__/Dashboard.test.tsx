@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from '../App'
 import { STORAGE_KEY } from '../services/storage'
-import { formatYearMonthLabel, getCurrentYearMonth } from '../utils/analytics'
 import { getTodayISODate } from '../utils/formatters'
 
 describe('Dashboard & Visual Insights', () => {
@@ -13,19 +12,14 @@ describe('Dashboard & Visual Insights', () => {
   it('displays empty states when no transactions exist', () => {
     render(<App />)
 
-    const currentMonthShort = formatYearMonthLabel(
-      getCurrentYearMonth(),
-      'short',
-    )
-
     expect(
       screen.getByRole('region', { name: /financial summary cards/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(new RegExp(`no expenses recorded in ${currentMonthShort}`, 'i')),
+      screen.getByText(/your spending map starts with one expense/i),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/no cash flow data to display yet/i),
+      screen.getByText(/your six-month story will appear here/i),
     ).toBeInTheDocument()
     expect(screen.getByText(/no transactions yet/i)).toBeInTheDocument()
   })
@@ -66,6 +60,18 @@ describe('Dashboard & Visual Insights', () => {
       within(dialog).getByRole('button', { name: /add transaction/i }),
     )
 
+    fireEvent.change(screen.getByLabelText(/set your monthly budget/i), {
+      target: { value: '10000' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /save budget/i }))
+    const budget = screen.getByRole('region', { name: /monthly budget/i })
+    expect(within(budget).getByText('₹7,500.00 available this month')).toBeInTheDocument()
+    expect(within(budget).getByRole('progressbar', { name: /budget used/i })).toHaveAttribute('aria-valuenow', '25')
+    const storedBudget = JSON.parse(
+      window.localStorage.getItem(STORAGE_KEY) ?? '{}',
+    )
+    expect(storedBudget.budgets[getTodayISODate().slice(0, 7)]).toBe(10000)
+
     const summary = screen.getByRole('region', {
       name: /financial summary cards/i,
     })
@@ -77,7 +83,7 @@ describe('Dashboard & Visual Insights', () => {
       name: /category spending breakdown/i,
     })
     expect(within(breakdownSection).getByText('Food')).toBeInTheDocument()
-    expect(within(breakdownSection).getByText('(100%)')).toBeInTheDocument()
+    expect(within(breakdownSection).getByText('100% of spend')).toBeInTheDocument()
 
     expect(screen.getByText('Salary credit')).toBeInTheDocument()
     expect(screen.getByText('Grocery haul')).toBeInTheDocument()

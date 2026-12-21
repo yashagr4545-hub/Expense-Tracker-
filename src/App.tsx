@@ -13,6 +13,7 @@ import { FinanceProvider } from './context/FinanceContext'
 import { useFinance } from './hooks/useFinance'
 import type { FilterState, Transaction, TransactionType } from './types/finance'
 import { formatDisplayDate, formatINR } from './utils/formatters'
+import { formatYearMonthLabel } from './utils/analytics'
 import {
   calculateTotals,
   extractUniqueTags,
@@ -94,7 +95,12 @@ function AppContent() {
     if (!deletingTransaction) {
       return
     }
-    deleteTransaction(deletingTransaction.id)
+    const result = deleteTransaction(deletingTransaction.id)
+    if (result.ok) {
+      setSuccessMessage(
+        `${deletingTransaction.type === 'expense' ? 'Expense' : 'Income'} deleted · ${formatINR(deletingTransaction.amount)}`,
+      )
+    }
     setDeletingTransaction(null)
   }
 
@@ -104,16 +110,16 @@ function AppContent() {
     : ''
 
   return (
-    <div className="min-h-screen bg-[#faf9f6] text-slate-900">
+    <div className="min-h-screen bg-warm-ivory text-slate-900">
       <Header
         activeView={activeView}
         onChangeView={setActiveView}
-        onOpenAddTransaction={openAddModal}
+        onOpenAddTransaction={() => openAddModal()}
         onOpenManageCategories={() => setIsCategoryModalOpen(true)}
         onOpenBackup={() => setIsBackupModalOpen(true)}
       />
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-7xl space-y-6 px-4 pt-6 pb-28 sm:px-6 sm:pt-8 lg:pb-8">
         {successMessage ? (
           <div
             role="status"
@@ -161,11 +167,18 @@ function AppContent() {
             transactions={transactions}
             categories={categories}
             budgets={budgets}
-            onSetMonthlyBudget={setMonthlyBudget}
+            onSetMonthlyBudget={(month, amount) => {
+              const result = setMonthlyBudget(month, amount)
+              if (result.ok) {
+                setSuccessMessage(
+                  `Budget saved for ${formatYearMonthLabel(month, 'long')}.`,
+                )
+              }
+            }}
             onLoadDemoData={loadDemoData}
             onOpenAddExpense={(categoryId) => openAddModal('expense', categoryId)}
             onNavigateToTransactions={() => setActiveView('transactions')}
-            onOpenAddTransaction={openAddModal}
+            onOpenAddTransaction={() => openAddModal()}
           />
         ) : (
           <div className="space-y-6">
@@ -192,7 +205,7 @@ function AppContent() {
               onDelete={setDeletingTransaction}
               onSelectTag={(tag) => setFilters((prev) => ({ ...prev, tag }))}
               onClearFilters={() => setFilters(INITIAL_FILTER_STATE)}
-              onOpenAddTransaction={openAddModal}
+              onOpenAddTransaction={() => openAddModal()}
             />
           </div>
         )}

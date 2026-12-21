@@ -137,7 +137,7 @@ function TransactionFormBody({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5">
       {errors.form ? (
         <div
           role="alert"
@@ -151,7 +151,7 @@ function TransactionFormBody({
         <span className="mb-2 block text-sm font-semibold text-stone-700">
           Transaction Type
         </span>
-        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#f2efe7] p-1.5">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-sage/70 p-1.5">
           <button
             type="button"
             onClick={() => handleTypeChange('expense')}
@@ -188,7 +188,7 @@ function TransactionFormBody({
             Amount (₹)
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-sm font-semibold text-slate-500">
+            <span className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-lg font-semibold text-slate-500">
               ₹
             </span>
             <input
@@ -208,7 +208,7 @@ function TransactionFormBody({
                 })
               }}
               aria-invalid={Boolean(errors.amount)}
-              className={`min-h-12 w-full rounded-xl border bg-[#fffefa] py-2 pr-3 pl-8 text-base text-slate-900 outline-none transition focus:ring-2 sm:text-sm ${
+              className={`min-h-16 w-full min-w-0 rounded-2xl border bg-warm-ivory py-2 pr-4 pl-10 font-display text-2xl font-bold tabular-nums text-charcoal outline-none transition focus:ring-2 sm:text-3xl ${
                 errors.amount
                   ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
                   : 'border-[#ded6c6] focus:border-emerald-700 focus:ring-emerald-100'
@@ -240,7 +240,7 @@ function TransactionFormBody({
               })
             }}
             aria-invalid={Boolean(errors.date)}
-            className={`min-h-12 w-full rounded-xl border bg-[#fffefa] px-3 py-2 text-base text-slate-900 outline-none transition focus:ring-2 sm:text-sm ${
+            className={`min-h-12 w-full min-w-0 rounded-control border bg-warm-ivory px-3 py-2 text-base text-charcoal outline-none transition focus:ring-2 sm:text-sm ${
               errors.date
                 ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
                 : 'border-[#ded6c6] focus:border-emerald-700 focus:ring-emerald-100'
@@ -271,7 +271,7 @@ function TransactionFormBody({
             })
           }}
           aria-invalid={Boolean(errors.categoryId)}
-          className={`min-h-12 w-full rounded-xl border bg-[#fffefa] px-3 py-2 text-base text-slate-900 outline-none transition focus:ring-2 sm:text-sm ${
+          className={`min-h-12 w-full min-w-0 rounded-control border bg-warm-ivory px-3 py-2 text-base text-charcoal outline-none transition focus:ring-2 sm:text-sm ${
             errors.categoryId
               ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-100'
               : 'border-[#ded6c6] focus:border-emerald-700 focus:ring-emerald-100'
@@ -306,7 +306,7 @@ function TransactionFormBody({
           placeholder="e.g., Grocery run at BigBasket"
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          className="min-h-12 w-full rounded-xl border border-[#ded6c6] bg-[#fffefa] px-3 py-2 text-base text-slate-900 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100 sm:text-sm"
+          className="min-h-12 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-3 py-2 text-base text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 sm:text-sm"
         />
         {errors.note ? (
           <p className="mt-1 text-xs text-rose-600">{errors.note}</p>
@@ -329,12 +329,12 @@ function TransactionFormBody({
             value={tagDraft}
             onChange={(event) => setTagDraft(event.target.value)}
             onKeyDown={handleTagKeyDown}
-            className="min-h-12 w-full rounded-xl border border-[#ded6c6] bg-[#fffefa] px-3 py-2 text-base text-slate-900 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100 sm:text-sm"
+            className="min-h-12 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-3 py-2 text-base text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 sm:text-sm"
           />
           <button
             type="button"
             onClick={handleAddTag}
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-xl border border-[#e8e1d3] bg-[#f7f4ec] px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-[#f0ece4]"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-control border border-slate-200 bg-sage/60 px-4 py-2 text-sm font-semibold text-forest-green transition hover:bg-sage"
           >
             <Plus className="h-4 w-4" />
           <span>Add</span>
@@ -346,7 +346,7 @@ function TransactionFormBody({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1 rounded-full bg-[#f2efe7] px-3 py-1.5 text-xs font-medium text-stone-700"
+                className="inline-flex items-center gap-1 rounded-full bg-sage px-3 py-1.5 text-xs font-medium text-charcoal"
               >
                 #{tag}
                 <button
@@ -366,11 +366,11 @@ function TransactionFormBody({
         ) : null}
       </div>
 
-      <div className="flex flex-col-reverse gap-2 border-t border-[#eee9df] pt-4 sm:flex-row sm:justify-end">
+      <div className="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
         <button
           type="button"
           onClick={onClose}
-          className="min-h-11 rounded-xl border border-[#ded6c6] bg-[#fffefa] px-4 py-2 text-sm font-medium text-stone-700 transition hover:bg-[#f7f4ec] sm:w-auto"
+          className="min-h-11 rounded-control border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-warm-ivory sm:w-auto"
         >
           Cancel
         </button>
@@ -379,7 +379,7 @@ function TransactionFormBody({
           className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-xs transition focus:outline-none focus:ring-2 focus:ring-offset-2 sm:w-auto ${
             type === 'expense'
               ? 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500'
-              : 'bg-emerald-700 hover:bg-emerald-800 focus:ring-emerald-600'
+              : 'bg-forest-green hover:bg-emerald-700 focus:ring-emerald-600'
           }`}
         >
           {editingTransaction ? 'Save Changes' : 'Add Transaction'}

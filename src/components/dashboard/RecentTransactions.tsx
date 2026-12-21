@@ -19,11 +19,11 @@ export function RecentTransactions({
   return (
     <section
       aria-label="Recent transactions"
-      className="rounded-3xl border border-[#e8e1d3] bg-[#fffefa] shadow-sm shadow-stone-900/5"
+      className="overflow-hidden rounded-card bg-white shadow-card"
     >
-      <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+      <div className="flex items-center justify-between gap-3 px-5 py-4 sm:px-6">
         <div>
-          <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
+          <h3 className="text-lg font-bold text-charcoal sm:text-xl">
             Recent Transactions
           </h3>
           <p className="text-xs text-slate-500">
@@ -35,7 +35,7 @@ export function RecentTransactions({
           <button
             type="button"
             onClick={onViewAll}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-control px-3 text-xs font-bold text-forest-green transition hover:bg-sage/60"
           >
             <span>View all</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -66,7 +66,7 @@ export function RecentTransactions({
             return (
               <li
                 key={txn.id}
-                className="flex items-center justify-between gap-3 px-5 py-3.5"
+                className="flex items-center justify-between gap-3 px-5 py-4 transition-colors hover:bg-warm-ivory/70 sm:px-6"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <span

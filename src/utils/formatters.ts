@@ -42,7 +42,7 @@ export function formatINR(
   amount: number,
   options: FormatINROptions = {},
 ): string {
-  const { showDecimals = false } = options
+  const { showDecimals = true } = options
   const normalized = roundCurrency(amount)
   return showDecimals
     ? inrWithDecimalsFormatter.format(normalized)

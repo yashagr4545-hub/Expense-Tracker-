@@ -41,17 +41,17 @@ export function TransactionFilters({
   return (
     <section
       aria-label="Filter transactions"
-      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
+      className="rounded-card border border-slate-200 bg-white p-4 shadow-card sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-        <h2 className="text-sm font-semibold text-slate-900">
+        <h2 className="text-sm font-semibold text-charcoal">
           Search &amp; Filters
         </h2>
         {active ? (
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-control px-2.5 py-1 text-xs font-semibold text-forest-green transition hover:bg-sage"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset filters</span>
@@ -59,7 +59,7 @@ export function TransactionFilters({
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="min-w-0 sm:col-span-2 lg:col-span-2">
           <label htmlFor="filter-search" className="sr-only">
             Search transactions
@@ -74,14 +74,14 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, search: event.target.value })
               }
-              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 py-2 pr-8 pl-9 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
+              className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory py-2 pr-8 pl-9 text-sm text-charcoal outline-none transition placeholder:text-slate-400 focus:border-forest-green focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
             />
             {filters.search ? (
               <button
                 type="button"
                 onClick={() => onChange({ ...filters, search: '' })}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600"
+                className="absolute top-1/2 right-1 -translate-y-1/2 rounded-lg p-2 text-slate-500 transition hover:bg-sage hover:text-charcoal"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -103,7 +103,7 @@ export function TransactionFilters({
             onChange={(event) =>
               handleTypeChange(event.target.value as TransactionType | 'all')
             }
-            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
+            className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-3 py-2 text-sm text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Types</option>
             <option value="expense">Expenses</option>
@@ -125,7 +125,7 @@ export function TransactionFilters({
             onChange={(event) =>
               onChange({ ...filters, categoryId: event.target.value })
             }
-            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
+            className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-3 py-2 text-sm text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Categories</option>
             {visibleCategories.map((cat) => (
@@ -150,7 +150,7 @@ export function TransactionFilters({
             onChange={(event) =>
               onChange({ ...filters, tag: event.target.value })
             }
-            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
+            className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-3 py-2 text-sm text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 lg:min-h-0"
           >
             <option value="all">All Tags</option>
             {availableTags.map((tag) => (
@@ -161,7 +161,7 @@ export function TransactionFilters({
           </select>
         </div>
 
-        <div className="grid min-w-0 grid-cols-2 gap-2 sm:col-span-2 lg:col-span-1">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:col-span-2 lg:col-span-2">
           <div>
             <label
               htmlFor="filter-date-from"
@@ -178,7 +178,7 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, dateFrom: event.target.value })
               }
-              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 px-1.5 py-2 text-[11px] text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
+              className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-1.5 py-2 text-[11px] text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
             />
           </div>
           <div>
@@ -197,7 +197,7 @@ export function TransactionFilters({
               onChange={(event) =>
                 onChange({ ...filters, dateTo: event.target.value })
               }
-              className="min-h-11 w-full min-w-0 rounded-lg border border-slate-200 px-1.5 py-2 text-[11px] text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
+              className="min-h-11 w-full min-w-0 rounded-control border border-slate-200 bg-warm-ivory px-1.5 py-2 text-[11px] text-charcoal outline-none transition focus:border-forest-green focus:ring-2 focus:ring-emerald-100 sm:px-2.5 sm:text-xs lg:min-h-0"
             />
           </div>
         </div>

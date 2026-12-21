@@ -1,5 +1,24 @@
 import { X } from 'lucide-react'
-import { useEffect, useId, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+
+const focusableSelector =
+  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+
+function getFocusableElements(root: HTMLElement | null): HTMLElement[] {
+  if (!root) return []
+  return Array.from(root.querySelectorAll<HTMLElement>(focusableSelector)).filter((element) => {
+    if (element.getAttribute('aria-hidden') === 'true' || element.tabIndex < 0) {
+      return false
+    }
+    let current: HTMLElement | null = element
+    while (current && current !== root.parentElement) {
+      const style = window.getComputedStyle(current)
+      if (style.display === 'none' || style.visibility === 'hidden') return false
+      current = current.parentElement
+    }
+    return true
+  })
+}
 
 export interface ModalProps {
   isOpen: boolean
@@ -19,19 +38,55 @@ export function Modal({
   maxWidthClass = 'max-w-lg',
 }: ModalProps) {
   const titleId = useId()
+  const descriptionId = useId()
+  const dialogRef = useRef<HTMLDivElement | null>(null)
+  const returnFocusRef = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!isOpen) {
       return
     }
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
+    const firstFocusable = getFocusableElements(dialogRef.current)[0]
+    ;(firstFocusable ?? dialogRef.current)?.focus()
+
+    return () => {
+      returnFocusRef.current?.focus()
+      returnFocusRef.current = null
     }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, onClose])
+  }, [isOpen])
+
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      onClose()
+      return
+    }
+    if (event.key !== 'Tab') return
+
+    const focusable = getFocusableElements(dialogRef.current)
+    if (focusable.length === 0) {
+      event.preventDefault()
+      dialogRef.current?.focus()
+      return
+    }
+
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (event.shiftKey && (document.activeElement === first || !dialogRef.current?.contains(document.activeElement))) {
+      event.preventDefault()
+      event.stopPropagation()
+      last?.focus()
+    } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current?.contains(document.activeElement))) {
+      event.preventDefault()
+      event.stopPropagation()
+      first?.focus()
+    }
+  }
 
   if (!isOpen) {
     return null
@@ -39,10 +94,14 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-900/45 p-2 backdrop-blur-[1px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-charcoal/55 p-2 backdrop-blur-sm transition-colors sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
+      tabIndex={-1}
+      ref={dialogRef}
+      onKeyDown={handleDialogKeyDown}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose()
@@ -50,18 +109,18 @@ export function Modal({
       }}
     >
       <div
-        className={`my-auto w-full ${maxWidthClass} max-h-[calc(100dvh-1rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white shadow-xl sm:max-h-[90vh]`}
+        className={`my-auto w-full min-w-0 ${maxWidthClass} max-h-[calc(100dvh-1rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-card border border-slate-200 bg-white shadow-2xl shadow-charcoal/20 sm:max-h-[90dvh]`}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:gap-4 sm:px-6">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-slate-100 bg-warm-ivory px-4 py-4 sm:gap-4 sm:px-6">
+          <div className="min-w-0">
             <h2
               id={titleId}
-              className="text-lg font-semibold text-slate-900"
+              className="break-words text-lg font-semibold text-charcoal"
             >
               {title}
             </h2>
             {description ? (
-              <p className="mt-0.5 text-sm text-slate-500">{description}</p>
+              <p id={descriptionId} className="mt-0.5 break-words text-sm leading-relaxed text-slate-600">{description}</p>
             ) : null}
           </div>
           <button
@@ -73,7 +132,7 @@ export function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="px-4 py-4 sm:px-6 sm:py-5">{children}</div>
+        <div className="min-w-0 px-4 py-4 sm:px-6 sm:py-5">{children}</div>
       </div>
     </div>
   )

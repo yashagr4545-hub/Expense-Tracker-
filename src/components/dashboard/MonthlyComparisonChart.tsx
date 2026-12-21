@@ -66,7 +66,7 @@ export function MonthlyComparisonChart({
   return (
     <section
       aria-label="Monthly income versus expense chart"
-      className="min-w-0 rounded-3xl border border-[#e8e1d3] bg-[#fffefa] p-5 shadow-sm shadow-stone-900/5 sm:p-6"
+      className="min-w-0 rounded-card bg-white p-4 shadow-card sm:p-6"
     >
       <div>
         <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
@@ -98,7 +98,7 @@ export function MonthlyComparisonChart({
           </button>
         </div>
       ) : (
-        <div className="mt-4 h-64 w-full min-w-0">
+        <div className="mt-4 h-64 w-full min-w-0 sm:h-72">
           <ResponsiveContainer
             width="100%"
             height="100%"
@@ -106,41 +106,42 @@ export function MonthlyComparisonChart({
           >
             <BarChart
               data={[...series]}
-              margin={{ top: 8, right: 8, left: 0, bottom: 0 }}
+              margin={{ top: 8, right: 4, left: -18, bottom: 0 }}
             >
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#e2e8f0"
+                stroke="#E5E8DF"
               />
               <XAxis
                 dataKey="label"
-                tick={{ fill: '#64748b', fontSize: 11 }}
-                axisLine={{ stroke: '#e2e8f0' }}
+                tickFormatter={(label: string) => label.split(' ')[0]}
+                tick={{ fill: '#657068', fontSize: 10 }}
+                axisLine={{ stroke: '#E5E8DF' }}
                 tickLine={false}
               />
               <YAxis
                 tickFormatter={(value: number) => formatCompactINR(value)}
-                tick={{ fill: '#64748b', fontSize: 11 }}
+                tick={{ fill: '#657068', fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
-                width={56}
+                width={48}
               />
               <Tooltip content={<MonthlyTrendTooltip />} />
               <Legend
-                wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }}
+                wrapperStyle={{ fontSize: '12px', paddingTop: '10px' }}
               />
               <Bar
                 dataKey="income"
                 name="Income"
-                fill="#10b981"
+                fill="#163D35"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={32}
               />
               <Bar
                 dataKey="expense"
                 name="Expenses"
-                fill="#ef4444"
+                fill="#E58C70"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={32}
               />

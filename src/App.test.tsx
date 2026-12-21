@@ -14,10 +14,10 @@ describe('App shell and navigation', () => {
       screen.getByRole('heading', { name: /penny track/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: /financial dashboard/i }),
+      screen.getByRole('heading', { name: /your money, in focus/i }),
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/no cash flow data to display yet/i),
+      screen.getByText(/your six-month story will appear here/i),
     ).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: /^transactions$/i }))

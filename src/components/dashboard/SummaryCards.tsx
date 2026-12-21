@@ -6,77 +6,64 @@ export interface SummaryCardsProps {
   summary: MonthlySummary
   overallBalance: number
 }
-
 export function SummaryCards({ summary, overallBalance }: SummaryCardsProps) {
   const monthLabel = formatYearMonthLabel(summary.yearMonth, 'short')
-  const balancePositive = summary.monthlyBalance >= 0
+  const balancePositive = overallBalance >= 0
 
   return (
     <section
       aria-label="Financial summary cards"
-      className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3"
+      className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,.85fr)]"
     >
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-500 sm:text-sm">
-            Total Income
-          </span>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-            <ArrowUpRight className="h-4 w-4" />
+      <article className="relative isolate flex min-h-52 flex-col justify-between overflow-hidden rounded-card bg-forest-green p-5 text-white shadow-card sm:p-7">
+        <div aria-hidden="true" className="absolute -right-10 -bottom-16 -z-10 h-52 w-52 rounded-full bg-lime/10" />
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold text-white/75">Total balance</p>
+            <p className="mt-1 text-xs text-white/60">Across all recorded transactions</p>
+          </div>
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-lime text-forest-green">
+            <Wallet className="h-5 w-5" />
           </span>
         </div>
-        <p className="mt-3 font-serif text-2xl font-bold tracking-tight tabular-nums text-emerald-700 sm:text-3xl">
-          {formatINR(summary.totalIncome)}
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Income recorded in {monthLabel}
-        </p>
-      </div>
+        <div className="mt-7">
+          <p className={`break-words font-display text-4xl font-bold leading-none tracking-tight tabular-nums sm:text-5xl ${balancePositive ? 'text-white' : 'text-soft-coral'}`}>
+            {formatINR(overallBalance)}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+            <span className="font-medium text-lime">{monthLabel}</span>
+            <span className="text-white/60">·</span>
+            <span className="text-white/75">Net {formatINR(summary.monthlyBalance)} this month</span>
+          </div>
+        </div>
+      </article>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-500 sm:text-sm">
-            Total Expenses
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+        <article className="flex items-center justify-between gap-4 rounded-card bg-white p-5 shadow-card sm:p-6">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-500">Income</p>
+            <p className="mt-2 break-words font-display text-2xl font-bold leading-tight tracking-tight tabular-nums text-forest-green sm:text-3xl">
+              {formatINR(summary.totalIncome)}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">Received in {monthLabel}</p>
+          </div>
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sage text-forest-green">
+            <ArrowUpRight className="h-5 w-5" />
           </span>
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-            <ArrowDownRight className="h-4 w-4" />
-          </span>
-        </div>
-        <p className="mt-3 font-serif text-2xl font-bold tracking-tight tabular-nums text-rose-600 sm:text-3xl">
-          {formatINR(summary.totalExpenses)}
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          Spending recorded in {monthLabel}
-        </p>
-      </div>
+        </article>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-slate-500 sm:text-sm">
-            Monthly Balance
+        <article className="flex items-center justify-between gap-4 rounded-card bg-white p-5 shadow-card sm:p-6">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-slate-500">Expenses</p>
+            <p className="mt-2 break-words font-display text-2xl font-bold leading-tight tracking-tight tabular-nums text-rose-600 sm:text-3xl">
+              {formatINR(summary.totalExpenses)}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">Spent in {monthLabel}</p>
+          </div>
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+            <ArrowDownRight className="h-5 w-5" />
           </span>
-          <span
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ${
-              balancePositive
-                ? 'bg-emerald-50 text-emerald-600'
-                : 'bg-rose-50 text-rose-600'
-            }`}
-          >
-            <Wallet className="h-4 w-4" />
-          </span>
-        </div>
-        <p
-          className={`mt-3 font-serif text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${
-            balancePositive ? 'text-emerald-700' : 'text-rose-600'
-          }`}
-        >
-          {formatINR(summary.monthlyBalance)}
-        </p>
-        <p className="mt-1 text-xs text-slate-500">
-          {summary.transactionCount}{' '}
-          {summary.transactionCount === 1 ? 'entry' : 'entries'} in {monthLabel}{' '}
-          · Overall: {formatINR(overallBalance)}
-        </p>
+        </article>
       </div>
     </section>
   )

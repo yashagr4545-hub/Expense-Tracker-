@@ -104,32 +104,35 @@ export function DashboardView({
   }, [transactions, categories])
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-6 sm:space-y-7">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Financial Dashboard
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+            Monthly overview
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
+            Your money, in focus
           </h2>
-          <p className="text-sm text-slate-500">
-            Track your income, spending breakdown, and monthly balance in INR.
+          <p className="mt-1 text-sm text-slate-500">
+            A clear view of your cash flow and spending plan.
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2">
+        <div className="flex w-full items-center justify-between gap-3 rounded-2xl bg-white/80 p-2 shadow-sm sm:w-auto sm:justify-start sm:bg-transparent sm:p-0 sm:shadow-none">
+          <div className="flex items-center gap-2 pl-2 sm:pl-0">
             <label
               htmlFor="dashboard-month-select"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600"
             >
-              <Calendar className="h-4 w-4 text-slate-400" />
-              <span>Month:</span>
+              <Calendar className="h-4 w-4 text-emerald-700" />
+              <span>Viewing</span>
             </label>
             <select
               id="dashboard-month-select"
               aria-label="Select dashboard month"
               value={effectiveMonth}
               onChange={(event) => setSelectedMonth(event.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 shadow-xs outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+              className="min-h-11 min-w-0 rounded-control border-0 bg-sage/70 px-3 text-sm font-semibold text-charcoal outline-none transition focus-visible:ring-2 focus-visible:ring-forest-green"
             >
               {availableMonths.map((ym) => (
                 <option key={ym} value={ym}>
@@ -141,7 +144,13 @@ export function DashboardView({
         </div>
       </div>
 
+      <SummaryCards
+        summary={monthlySummary}
+        overallBalance={overallTotals.balance}
+      />
+
       <MonthlyBudgetCard
+        key={`${effectiveMonth}:${budgets[effectiveMonth] ?? 0}`}
         yearMonth={effectiveMonth}
         budget={budgets[effectiveMonth] ?? 0}
         spent={monthlySummary.totalExpenses}
@@ -151,10 +160,10 @@ export function DashboardView({
       {transactions.length === 0 ? (
         <section
           aria-labelledby="getting-started-title"
-          className="rounded-3xl border border-[#e8e1d3] bg-[#f7f4ec] p-5 shadow-sm shadow-stone-900/5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+          className="rounded-card bg-sage/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6"
         >
           <div className="max-w-xl">
-            <h3 id="getting-started-title" className="text-base font-semibold text-stone-900">
+            <h3 id="getting-started-title" className="text-base font-semibold text-charcoal">
               Start your money journal
             </h3>
             <p className="mt-1 text-sm text-slate-600">
@@ -165,7 +174,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={onOpenAddTransaction}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-forest-green px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-forest-green focus:ring-offset-2 sm:w-auto"
             >
               <Plus className="h-4 w-4" />
               Add Your First Transaction
@@ -173,9 +182,9 @@ export function DashboardView({
             <button
               type="button"
               onClick={onLoadDemoData}
-              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#e4dccb] bg-white/70 px-3 py-2 text-sm font-medium text-stone-700 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-stone-400 sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control border border-slate-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-forest-green sm:w-auto"
             >
-              <Sparkles className="h-4 w-4 text-emerald-700" />
+              <Sparkles className="h-4 w-4 text-forest-green" />
               Load Sample Student Transactions
             </button>
             <p className="max-w-xs text-xs leading-relaxed text-slate-500 sm:pl-3">
@@ -185,13 +194,8 @@ export function DashboardView({
         </section>
       ) : null}
 
-      <SummaryCards
-        summary={monthlySummary}
-        overallBalance={overallTotals.balance}
-      />
-
       {recentExpenseCategories.length > 0 ? (
-        <section aria-label="Recently used expense categories" className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <section aria-label="Recently used expense categories" className="rounded-card bg-white p-4 shadow-card sm:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="text-sm font-semibold text-slate-900">Add to a recent category</h3>
             <p className="text-xs text-slate-500">Opens the expense form with the category selected.</p>
@@ -202,7 +206,7 @@ export function DashboardView({
                 key={category.id}
                 type="button"
                 onClick={() => onOpenAddExpense(category.id)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="inline-flex min-h-11 items-center gap-2 rounded-control bg-sage/60 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-lime/60 focus:outline-none focus:ring-2 focus:ring-forest-green"
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: category.color }} />
                 {category.name}
@@ -212,12 +216,20 @@ export function DashboardView({
         </section>
       ) : null}
 
-      <CategorySpendingChart
-        breakdown={categoryBreakdown}
-        selectedMonth={effectiveMonth}
-        totalExpenses={monthlySummary.totalExpenses}
-        onOpenAddExpense={() => onOpenAddExpense()}
-      />
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
+        <CategorySpendingChart
+          breakdown={categoryBreakdown}
+          selectedMonth={effectiveMonth}
+          totalExpenses={monthlySummary.totalExpenses}
+          onOpenAddExpense={() => onOpenAddExpense()}
+        />
+
+        <MonthlyComparisonChart
+          series={trendSeries}
+          hasAnyTransactions={transactions.length > 0}
+          onOpenAddTransaction={onOpenAddTransaction}
+        />
+      </div>
 
       <RecentTransactions
         transactions={sortedTransactions}
@@ -225,11 +237,6 @@ export function DashboardView({
         onViewAll={onNavigateToTransactions}
       />
 
-      <MonthlyComparisonChart
-        series={trendSeries}
-        hasAnyTransactions={transactions.length > 0}
-        onOpenAddTransaction={onOpenAddTransaction}
-      />
     </div>
   )
 }
